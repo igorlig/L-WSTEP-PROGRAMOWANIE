@@ -1,0 +1,104 @@
+# Zad 1
+import geometria
+
+r = 16
+print(f"Obwód koła o promieniu {r}: {geometria.obwod_kola(r):.2f}")
+print(f"Pole koła o promieniu {r}: {geometria.pole_kola(r):.2f}")
+
+
+# Zad 2
+import temperatura
+
+print(f"21°C to {temperatura.c_to_f(21):.2f}°F")
+print(f"89°F to {temperatura.f_to_c(89):.2f}°C")
+print(f"35°C to {temperatura.c_to_k(35):.2f} K")
+
+
+# Zad 3
+import f_mat
+from f_mat import kwadrat, szescian, dodaj
+
+print(f_mat.kwadrat(10))
+print(f_mat.szescian(3))
+print(f_mat.dodaj(10, 5))
+
+print(kwadrat(10))
+print(szescian(3))
+print(dodaj(10, 5))
+
+
+# Zad 4
+import random
+
+szczesliwa_liczba = random.randint(1, 100)
+print(f"Szczęśliwa liczba: {szczesliwa_liczba}")
+
+roczniki = [2001, 2002, 2003, 2004, 2002, 2005, 2003]
+szczesliwy_rocznik = random.choice(roczniki)
+print(f"Szczęśliwy rocznik: {szczesliwy_rocznik}")
+
+
+# Zad 5
+pula_kul = list(range(1, 50))
+wylosowane = random.sample(pula_kul, 6)
+wylosowane.sort()
+print("Wylosowane liczby:", wylosowane)
+
+
+# Zad 6
+import time
+
+sekundy = int(input("Podaj czas odliczania w sekundach: "))
+while sekundy > 0:
+    print(f"Pozostało: {sekundy} s")
+    time.sleep(1)
+    sekundy -= 1
+print("Czas minął!")
+
+
+# Zad 7
+from datetime import date
+
+miesiace = {
+    1: "stycznia", 2: "lutego", 3: "marca", 4: "kwietnia",
+    5: "maja", 6: "czerwca", 7: "lipca", 8: "sierpnia",
+    9: "września", 10: "października", 11: "listopada", 12: "grudnia"
+}
+
+dzis = date.today()
+ostatnie_lab = date(2024, 12, 3)
+kolokwium = date(2024, 12, 17)
+
+dni_od_lab = (dzis - ostatnie_lab).days
+dni_do_kolokwium = (kolokwium - dzis).days
+
+print(f"Od ostatnich laboratoriów ({ostatnie_lab.day} {miesiace[ostatnie_lab.month]}) upłynęło: {dni_od_lab} dni.")
+print(f"Różnica dni względem kolokwium ({kolokwium.day} {miesiace[kolokwium.month]}): {dni_do_kolokwium} dni.")
+
+
+# Zad 8
+import keyword
+
+slowa = ["for", "print", "break", "done", "bad"]
+for slowo in slowa:
+    print(f"{slowo}: {keyword.iskeyword(slowo)}")
+
+
+# Zad 9
+import math
+
+print("math:", dir(math))
+print("tuple:", dir(tuple))
+print("keyword:", dir(keyword))
+
+
+# Zad 10
+dolny = int(input("Podaj początek przedziału losowania: "))
+gorny = int(input("Podaj koniec przedziału losowania: "))
+
+krotka = tuple(random.randint(dolny, gorny) for _ in range(10))
+print("Wylosowana krotka:", krotka)
+
+iloczyn = math.prod(krotka)
+srednia_geom = iloczyn ** (1 / len(krotka))
+print(f"Średnia geometryczna: {srednia_geom:.4f}")
