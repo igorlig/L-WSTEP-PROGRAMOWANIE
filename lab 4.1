@@ -1,0 +1,143 @@
+
+# Zad 1
+def kwadrat_liczby(x):
+    return x ** 2
+
+liczba = float(input("Podaj liczbę: "))
+print(f"Kwadrat liczby {liczba} wynosi: {kwadrat_liczby(liczba)}")
+
+
+# Zad 2
+def odwroc_string(tekst):
+    return tekst[::-1]
+
+napis = "Python"
+print(f"Odwrócony napis '{napis}': {odwroc_string(napis)}")
+
+
+# Zad 3
+def powitanie(imie="Użytkowniku", jezyk="polski"):
+    if jezyk == "polski":
+        print(f"Cześć, {imie}.")
+    elif jezyk == "angielski":
+        print(f"Hello, {imie}.")
+    elif jezyk == "niemiecki":
+        print(f"Guten Morgen, {imie}.")
+    else:
+        print(f"Witaj, {imie}.")
+
+powitanie()
+powitanie("Anna")
+powitanie("John", "angielski")
+powitanie("Hans", "niemiecki")
+powitanie("Carlos", "hiszpański")
+
+
+# Zad 4
+def oblicz_srednia(lista_liczb):
+    if not lista_liczb:
+        return 0
+    return sum(lista_liczb) / len(lista_liczb)
+
+oceny = [4.0, 5.0, 3.5, 4.5, 5.0]
+print(f"Średnia z listy {oceny} wynosi: {oblicz_srednia(oceny):.2f}")
+
+
+# Zad 5
+def oblicz_bmi(waga_kg, wzrost_m):
+    bmi = waga_kg / (wzrost_m ** 2)
+
+    if bmi < 18.5:
+        kategoria = "niedowaga"
+    elif bmi < 25:
+        kategoria = "pożądana masa ciała"
+    elif bmi < 30:
+        kategoria = "nadwaga"
+    elif bmi < 35:
+        kategoria = "otyłość I stopnia"
+    elif bmi < 40:
+        kategoria = "otyłość II stopnia"
+    else:
+        kategoria = "otyłość III stopnia"
+
+    print(f"Twój wskaźnik BMI wynosi: {bmi:.2f} ({kategoria}).")
+    return bmi
+
+oblicz_bmi(75, 1.80)
+
+
+# Zad 6
+def pole_trojkata(a, b, c):
+    try:
+        a, b, c = float(a), float(b), float(c)
+        if a <= 0 or b <= 0 or c <= 0:
+            raise ValueError("Długości boków muszą być dodatnie.")
+        if a + b <= c or a + c <= b or b + c <= a:
+            raise ValueError("Z podanych odcinków nie można zbudować trójkąta.")
+
+        s = (a + b + c) / 2
+        pole = math.sqrt(s * (s - a) * (s - b) * (s - c))
+        return pole
+    except ValueError as e:
+        print(f"Błąd danych: {e}")
+        return None
+    except TypeError:
+        print("Błąd: Boki muszą być wartościami liczbowymi.")
+        return None
+
+wynik_pola = pole_trojkata(3, 4, 5)
+if wynik_pola is not None:
+    print(f"Pole trójkąta wynosi: {wynik_pola:.2f}")
+pole_trojkata(1, 2, 10)
+
+
+# Zad 7
+def potega(a, n):
+    if n == 0:
+        return 1
+    elif n < 0:
+        return 1 / potega(a, -n)
+    else:
+        return a * potega(a, n - 1)
+
+a = float(input("Podaj podstawę potęgi (a): "))
+n = int(input("Podaj wykładnik całkowity (n): "))
+print(f"{a} do potęgi {n} wynosi: {potega(a, n)}")
+
+
+# Zad 8
+def wyswietl_parametry(*args):
+    for arg in args:
+        print(arg)
+
+def znajdz_maksimum(*args):
+    if not args:
+        return None
+    return max(args)
+
+wyswietl_parametry(10, "Python", 3.14, True)
+print("Maksimum:", znajdz_maksimum(4, 19, 2, 88, 31))
+
+
+# Zad 9
+def fibonacci(n):
+    if n < 0:
+        raise ValueError("Numer wyrazu nie może być ujemny.")
+    if n == 0:
+        return 0
+    elif n == 1:
+        return 1
+    else:
+        return fibonacci(n - 1) + fibonacci(n - 2)
+
+n_fib = 7
+print(f"{n_fib}-ty wyraz ciągu Fibonacciego to: {fibonacci(n_fib)}")
+
+
+# Zad 10
+def wspolne_elementy(seq1, seq2):
+    return list(set(seq1) & set(seq2))
+
+lista_a = [1, 2, 3, 4, 5, 5]
+krotka_b = (4, 5, 6, 7, 8)
+print(f"Wspólne elementy: {wspolne_elementy(lista_a, krotka_b)}")
